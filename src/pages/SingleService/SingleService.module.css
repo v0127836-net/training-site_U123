@@ -61,43 +61,44 @@
 }
 
 /* Steps */
-.steps { background: var(--bg-2); }
-.stepsGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-  margin-top: 3rem;
+.steps {
+  background: var(--bg);
+  padding: clamp(3rem, 6vw, 5rem) 0;
 }
 
-.stepCard {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: 1.75rem;
+.stepsList {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  transition: border-color var(--t-fast);
+  border-top: 1px solid var(--border);
 }
-.stepCard:hover { border-color: var(--border-accent); }
+
+.stepRow {
+  display: grid;
+  grid-template-columns: 60px 220px 1fr;
+  align-items: start;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+}
 
 .stepNum {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--accent);
-  letter-spacing: 0.1em;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-2);
+  padding-top: 0.2rem;
 }
 
 .stepTitle {
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--text);
+  line-height: 1.3;
 }
 
 .stepDesc {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: var(--text-2);
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
 /* Tools */
@@ -215,7 +216,8 @@
 
 /* Responsive */
 @media (max-width: 1024px) {
-  .stepsGrid    { grid-template-columns: repeat(2, 1fr); }
+  .stepRow      { grid-template-columns: 50px 1fr; }
+  .stepDesc     { grid-column: 2 / -1; }
   .toolsGrid    { grid-template-columns: 1fr; gap: 3rem; }
   .galleryGrid  { grid-template-columns: repeat(2, 1fr); }
   .testGrid     { grid-template-columns: repeat(2, 1fr); }
@@ -223,7 +225,7 @@
 }
 
 @media (max-width: 640px) {
-  .stepsGrid   { grid-template-columns: 1fr; }
+  .stepRow     { grid-template-columns: 40px 1fr; gap: 1rem; }
   .galleryGrid { grid-template-columns: 1fr; }
   .testGrid    { grid-template-columns: 1fr; }
   .relatedGrid { grid-template-columns: 1fr; }

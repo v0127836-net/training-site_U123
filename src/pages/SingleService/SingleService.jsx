@@ -75,18 +75,17 @@ export default function SingleService() {
       </section>
 
       {/* Process steps */}
-      <section className={`${styles.steps} section-py`}>
+      <section className={styles.steps}>
         <div className="container">
-          <SectionTitle eyebrow="Процесс" title="Этапы работы" />
-          <div className={styles.stepsGrid}>
+          <div className={styles.stepsList}>
             {service.steps.map((step, i) => (
               <motion.div
                 key={step.num}
-                className={styles.stepCard}
-                initial={{ opacity: 0, y: 30 }}
+                className={styles.stepRow}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
+                transition={{ duration: 0.45, delay: i * 0.07 }}
               >
                 <span className={styles.stepNum}>{step.num}</span>
                 <h4 className={styles.stepTitle}>{step.title}</h4>

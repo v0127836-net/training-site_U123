@@ -79,7 +79,7 @@ export default function Footer() {
         <div className={styles.bottom}>
           <Link to="/" className={styles.logo}>u!</Link>
           <p className={styles.copy}>
-            © 2023 | ОсОО «U!SkillZ» | Все права защищены.
+            © 2023 | ОсОО «U!SkillZ» | Все права защищены.<br />
             Копирование материалов запрещено.
           </p>
           <div className={styles.legal}>

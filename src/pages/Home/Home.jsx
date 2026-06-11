@@ -312,7 +312,7 @@ function PortfolioSection() {
           </Link>
         </div>
         <div className={styles.portfolioGrid}>
-          {portfolioItems.slice(0, 2).map((item, i) => (
+          {portfolioItems.slice(0, 4).map((item, i) => (
             <PortfolioCard key={item.id} item={item} index={i} />
           ))}
         </div>

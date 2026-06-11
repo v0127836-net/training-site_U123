@@ -1,109 +1,176 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import SectionTitle  from '../../ui/SectionTitle/SectionTitle'
+import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
+import { FiArrowRight } from 'react-icons/fi'
 import PortfolioCard from '../../ui/PortfolioCard/PortfolioCard'
-import Button        from '../../ui/Button/Button'
-import { portfolioItems, portfolioCategories } from '../../data/index'
+import Testimonials from '../../components/Testimonials/Testimonials'
+import Button from '../../ui/Button/Button'
+import { portfolioItems } from '../../data/index'
 import styles from './Portfolio.module.css'
 
-export default function Portfolio() {
-  const [active, setActive] = useState('all')
+const EXPERIENCE_ITEMS = [
+  {
+    id: 'e1',
+    client: 'Texta',
+    title: 'Мобильное приложение, генерирующее контент для блогов',
+    image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=600&fit=crop&auto=format',
+    categoryLabel: 'Мобайл',
+  },
+  {
+    id: 'e2',
+    client: 'Генпрокуратура РФ',
+    title: 'Веб-сайт для анализа статистики правоохранительных органов',
+    image: 'https://images.unsplash.com/photo-1609921212029-bb5a28e60960?w=800&h=600&fit=crop&auto=format',
+    categoryLabel: 'Разработка',
+  },
+]
 
-  const filtered = active === 'all'
-    ? portfolioItems
-    : portfolioItems.filter(p => p.category === active)
+const TOOLS = [
+  {
+    id: 'ps',
+    label: 'Adobe Photoshop',
+    icon: (
+      <svg viewBox="0 0 48 48" width="48" height="48" fill="none">
+        <rect width="48" height="48" rx="8" fill="#2D2D2D"/>
+        <text x="50%" y="58%" dominantBaseline="middle" textAnchor="middle"
+          fontSize="15" fontWeight="700" fill="#9DA8B7" fontFamily="sans-serif">Ps</text>
+      </svg>
+    ),
+  },
+  {
+    id: 'figma',
+    label: 'Figma',
+    icon: (
+      <svg viewBox="0 0 48 48" width="48" height="48" fill="none">
+        <rect width="48" height="48" rx="8" fill="#2D2D2D"/>
+        <circle cx="20" cy="18" r="5" fill="#9DA8B7"/>
+        <circle cx="28" cy="18" r="5" fill="#9DA8B7"/>
+        <circle cx="20" cy="28" r="5" fill="#9DA8B7"/>
+        <circle cx="28" cy="28" r="5" fill="#9DA8B7"/>
+      </svg>
+    ),
+  },
+  {
+    id: 'sketch',
+    label: 'Sketch',
+    icon: (
+      <svg viewBox="0 0 48 48" width="48" height="48" fill="none">
+        <rect width="48" height="48" rx="8" fill="#2D2D2D"/>
+        <polygon points="24,10 38,20 32,38 16,38 10,20" fill="none"
+          stroke="#9DA8B7" strokeWidth="2" strokeLinejoin="round"/>
+        <polygon points="24,10 38,20 24,38 10,20" fill="#9DA8B7" opacity="0.3"/>
+      </svg>
+    ),
+  },
+]
+
+export default function Portfolio() {
+  const items = portfolioItems.slice(0, 6)
 
   return (
     <>
-      {/* Header */}
-      <section className={styles.header}>
-        <div className={styles.headerBg} aria-hidden="true">
-          {Array.from({ length: 6 }).map((_, i) => <div key={i} className={styles.hLine} />)}
-        </div>
-        <div className="container">
-          <div className={styles.headerContent}>
-            <motion.h1
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1 }}
-            >
-              Проекты
-            </motion.h1>
-            <motion.p
-              className={styles.headerSub}
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.25 }}
-            >
-              Избранные работы нашей студии — от дизайна до запуска.
-            </motion.p>
-          </div>
-        </div>
-      </section>
+    <section className={styles.page}>
+      <div className="container">
 
-      {/* Filter + Grid */}
-      <section className={`${styles.main} section-py`}>
-        <div className="container">
-          {/* Filter tabs */}
-          <motion.div
-            className={styles.filters}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-          >
-            {portfolioCategories.map(cat => (
-              <button
-                key={cat.id}
-                className={[styles.filterBtn, active === cat.id ? styles.filterActive : ''].join(' ')}
-                onClick={() => setActive(cat.id)}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </motion.div>
+        <motion.h1
+          className={styles.heading}
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          Дизайн
+        </motion.h1>
 
-          {/* Grid */}
-          <AnimatePresence mode="wait">
+        <div className={styles.list}>
+          {items.map((item, i) => (
             <motion.div
-              key={active}
-              className={styles.grid}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
+              key={item.id}
+              className={styles.item}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: i * 0.06 }}
             >
-              {filtered.map((item, i) => (
-                <PortfolioCard key={item.id} item={item} index={i} />
-              ))}
+              <div className={styles.row}>
+                <span className={styles.num}>
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3 className={styles.title}>{item.title}</h3>
+                <p className={styles.desc}>{item.desc}</p>
+              </div>
             </motion.div>
-          </AnimatePresence>
-
-          {filtered.length === 0 && (
-            <p className={styles.empty}>Нет проектов в данной категории.</p>
-          )}
+          ))}
         </div>
-      </section>
 
-      {/* CTA */}
-      <section className={`${styles.cta} section-py`}>
-        <div className="container">
-          <motion.div
-            className={styles.ctaBox}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <div>
-              <h2 className={styles.ctaTitle}>Хотите так же?</h2>
-              <p className={styles.ctaSub}>Расскажите нам о своём проекте</p>
-            </div>
-            <Button variant="primary" size="lg" to="/contact">
-              Обсудить проект
-            </Button>
-          </motion.div>
-        </div>
-      </section>
+        {/* Tools */}
+        <motion.div
+          className={styles.tools}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55 }}
+        >
+          <h2 className={styles.toolsTitle}>Инструменты и технологии</h2>
+          <div className={styles.toolsRow}>
+            {TOOLS.map((tool, i) => (
+              <motion.div
+                key={tool.id}
+                className={styles.toolItem}
+                initial={{ opacity: 0, scale: 0.85 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: i * 0.08 }}
+                title={tool.label}
+              >
+                {tool.icon}
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Our experience */}
+        <motion.div
+          className={styles.experience}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55 }}
+        >
+          <div className={styles.expHead}>
+            <h2 className={styles.expTitle}>Наш опыт</h2>
+            <Link to="/portfolio" className={styles.moreLink}>
+              Больше проектов <FiArrowRight size={16} />
+            </Link>
+          </div>
+          <div className={styles.expGrid}>
+            {EXPERIENCE_ITEMS.map((item, i) => (
+              <PortfolioCard key={item.id} item={item} index={i} />
+            ))}
+          </div>
+        </motion.div>
+
+      </div>
+    </section>
+
+    <Testimonials />
+
+    <section className={styles.cta}>
+      <div className="container">
+        <motion.div
+          className={styles.ctaBox}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <h2 className={styles.ctaTitle}>
+            Расскажите<br />о вашем проекте
+          </h2>
+          <Button variant="primary" size="lg" to="/contact" className={styles.ctaBtn}>
+            Заполнить заявку
+          </Button>
+        </motion.div>
+      </div>
+    </section>
     </>
   )
 }

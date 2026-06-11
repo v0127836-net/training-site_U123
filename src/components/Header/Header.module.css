@@ -105,6 +105,10 @@
 .burgerOpen span:nth-child(2) { opacity: 0; transform: scaleX(0); }
 .burgerOpen span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
+.ctaBtn {
+  border-radius: 8px !important;
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .nav     { display: none; }
